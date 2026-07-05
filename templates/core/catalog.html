@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="page-title">Course Catalog</h1>
+    <p class="page-kicker">Students can enroll directly; full courses place students on a waitlist.</p>
+  </div>
+</div>
+<div class="row g-3">
+  {% for course in courses %}
+  <div class="col-md-6 col-xl-4">
+    <div class="panel course-card">
+      <span class="badge badge-soft align-self-start">{{ course.code }}</span>
+      <h2 class="h5 mt-3">{{ course.title }}</h2>
+      <p class="text-secondary flex-grow-1">{{ course.description|truncatewords:20 }}</p>
+      <div class="small text-secondary mb-3">{{ course.enrolled_count }}/{{ course.capacity }} seats · {{ course.teacher.get_full_name|default:course.teacher.username }}</div>
+      {% if course.id in enrolled_ids %}
+      <a class="btn btn-outline-dark" href="{% url 'course_detail' course.pk %}">Open course</a>
+      {% else %}
+      <a class="btn btn-dark" href="{% url 'enroll_self' course.pk %}">Enroll</a>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

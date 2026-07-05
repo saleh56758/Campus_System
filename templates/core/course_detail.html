@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="page-title">{{ course.code }} · {{ course.title }}</h1>
+    <p class="page-kicker">{{ course.department.name }} · {{ course.semester }} · {{ course.credit_hours }} credit hours</p>
+  </div>
+  {% if user.is_superuser or user.profile.role == 'admin' %}<a class="btn btn-outline-dark" href="{% url 'course_edit' course.pk %}">Edit course</a>{% endif %}
+</div>
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="panel mb-4">
+      <h2 class="h5">Course overview</h2>
+      <p class="text-secondary">{{ course.description }}</p>
+      <div class="row g-3">
+        <div class="col-sm-4"><div class="metric"><span>Teacher</span><strong class="fs-6">{{ course.teacher.get_full_name|default:course.teacher.username }}</strong></div></div>
+        <div class="col-sm-4"><div class="metric"><span>Enrolled</span><strong>{{ course.enrolled_count }}</strong></div></div>
+        <div class="col-sm-4"><div class="metric"><span>Capacity</span><strong>{{ course.capacity }}</strong></div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="d-flex justify-content-between mb-3">
+        <h2 class="h5 m-0">Assignments</h2>
+        {% if can_manage %}<a class="btn btn-sm btn-dark" href="{% url 'assignment_new' %}">New assignment</a>{% endif %}
+      </div>
+      <div class="list-group list-group-flush">
+        {% for item in assignments %}
+        <a class="list-group-item list-group-item-action px-0" href="{% url 'assignment_detail' item.pk %}">
+          <div class="d-flex justify-content-between">
+            <span>{{ item.title }} <span class="badge status-{{ item.status }}">{{ item.get_status_display }}</span></span>
+            <span class="text-secondary small">{{ item.total_marks }} marks</span>
+          </div>
+        </a>
+        {% empty %}<p class="text-secondary">No assignments yet.</p>{% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="panel mb-4">
+      <h2 class="h5">Students</h2>
+      {% for row in enrollments %}
+      <div class="d-flex justify-content-between border-bottom py-2">
+        <span>{{ row.student.get_full_name|default:row.student.username }}</span>
+        <span class="badge status-{{ row.status }}">{{ row.get_status_display }}</span>
+      </div>
+      {% empty %}<p class="text-secondary">No enrolled students.</p>{% endfor %}
+    </div>
+    <div class="panel">
+      <h2 class="h5">Recent attendance</h2>
+      {% for item in attendance %}
+      <div class="d-flex justify-content-between border-bottom py-2">
+        <span>{{ item.student.get_full_name|default:item.student.username }}</span>
+        <span class="badge status-{{ item.status }}">{{ item.get_status_display }}</span>
+      </div>
+      {% empty %}<p class="text-secondary">No attendance recorded.</p>{% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

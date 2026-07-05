@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="page-title">{{ assignment.title }}</h1>
+    <p class="page-kicker">{{ assignment.course.code }} · due {{ assignment.due_date|date:"M d, Y H:i" }} · {{ assignment.total_marks }} marks</p>
+  </div>
+  <div class="d-flex gap-2">
+    {% if user.profile.role == 'student' %}<a class="btn btn-dark" href="{% url 'submit_assignment' assignment.pk %}">Submit work</a>{% endif %}
+    {% if user.is_superuser or user.profile.role != 'student' %}<a class="btn btn-outline-dark" href="{% url 'assignment_edit' assignment.pk %}">Edit</a>{% endif %}
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="panel">
+      <h2 class="h5">Instructions</h2>
+      <p class="text-secondary">{{ assignment.description }}</p>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    {% if user.profile.role == 'student' %}
+    <div class="panel">
+      <h2 class="h5">Your submission</h2>
+      {% if submission %}
+      <p>{{ submission.answer_text }}</p>
+      {% if submission.attachment_url %}<a href="{{ submission.attachment_url }}" target="_blank">Attachment</a>{% endif %}
+      <div class="mt-3">Grade: <strong>{% if submission.marks_obtained != None %}{{ submission.marks_obtained }}/{{ assignment.total_marks }}{% else %}Pending{% endif %}</strong></div>
+      <p class="text-secondary">{{ submission.feedback }}</p>
+      {% else %}<p class="text-secondary">No submission yet.</p>{% endif %}
+    </div>
+    {% else %}
+    <div class="panel">
+      <h2 class="h5">Submissions</h2>
+      {% for item in submissions %}
+      <div class="border-bottom py-3">
+        <div class="d-flex justify-content-between">
+          <strong>{{ item.student.get_full_name|default:item.student.username }}</strong>
+          <a class="btn btn-sm btn-outline-dark" href="{% url 'grade_submission' item.pk %}">Grade</a>
+        </div>
+        <p class="text-secondary mb-1">{{ item.answer_text|truncatewords:18 }}</p>
+        <span class="small">Marks: {% if item.marks_obtained != None %}{{ item.marks_obtained }}{% else %}Pending{% endif %}</span>
+      </div>
+      {% empty %}<p class="text-secondary">No submissions yet.</p>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

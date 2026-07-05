@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Login | CampusSphere{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5 col-lg-4">
+    <div class="panel">
+      <h1 class="page-title mb-2">Sign in</h1>
+      <p class="text-secondary">Use your campus account to continue.</p>
+      <form method="post" class="d-grid gap-3">
+        {% csrf_token %}
+        <div>
+          <label class="form-label" for="{{ form.username.id_for_label }}">Username</label>
+          <input class="form-control" type="text" name="username" autofocus required id="{{ form.username.id_for_label }}">
+        </div>
+        <div>
+          <label class="form-label" for="{{ form.password.id_for_label }}">Password</label>
+          <input class="form-control" type="password" name="password" required id="{{ form.password.id_for_label }}">
+        </div>
+        {% if form.errors %}<div class="alert alert-danger">Invalid username or password.</div>{% endif %}
+        <button class="btn btn-dark">Log in</button>
+      </form>
+      <div class="small text-secondary mt-3">
+        Demo accounts after seeding: admin / teacher / student. Password: Campus@123
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

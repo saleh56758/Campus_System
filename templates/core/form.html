@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-shell mx-auto">
+  <div class="panel">
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">{{ title }}</h1>
+        <p class="page-kicker">Complete the fields and save the record.</p>
+      </div>
+    </div>
+    <form method="post" class="row g-3">
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="col-md-6 {% if field.field.widget.input_type == 'textarea' %}col-md-12{% endif %}">
+        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+        {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+      </div>
+      {% endfor %}
+      {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="col-12 d-flex gap-2">
+        <button class="btn btn-dark">Save</button>
+        <button class="btn btn-outline-dark" type="button" onclick="history.back()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

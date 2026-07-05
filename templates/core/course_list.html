@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="page-title">Courses</h1>
+    <p class="page-kicker">Manage classrooms, teachers, departments, and enrolled students.</p>
+  </div>
+  {% if user.is_superuser or user.profile.role == 'admin' %}<a class="btn btn-dark" href="{% url 'course_new' %}">New course</a>{% endif %}
+</div>
+<form class="mb-3" method="get">
+  <input class="form-control" name="q" value="{{ query }}" placeholder="Search by code, title, or department">
+</form>
+<div class="row g-3">
+  {% for course in courses %}
+  <div class="col-md-6 col-xl-4">
+    <div class="panel course-card">
+      <div class="d-flex justify-content-between align-items-start">
+        <span class="badge badge-soft">{{ course.code }}</span>
+        <span class="badge status-{{ course.status }}">{{ course.get_status_display }}</span>
+      </div>
+      <h2 class="h5 mt-3">{{ course.title }}</h2>
+      <p class="text-secondary flex-grow-1">{{ course.description|truncatewords:22 }}</p>
+      <div class="small text-secondary mb-3">{{ course.department.name }} · {{ course.student_total }} students</div>
+      <a class="btn btn-outline-dark" href="{% url 'course_detail' course.pk %}">Open course</a>
+    </div>
+  </div>
+  {% empty %}<p class="text-secondary">No courses found.</p>{% endfor %}
+</div>
+{% endblock %}

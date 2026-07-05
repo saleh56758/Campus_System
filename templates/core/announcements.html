@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="page-title">Announcements</h1>
+    <p class="page-kicker">Campus-wide and course-specific communication.</p>
+  </div>
+  {% if user.is_superuser or user.profile.role != 'student' %}<a class="btn btn-dark" href="{% url 'announcement_new' %}">New notice</a>{% endif %}
+</div>
+<div class="row g-3">
+  {% for item in announcements %}
+  <div class="col-lg-6">
+    <div class="panel">
+      <div class="d-flex justify-content-between">
+        <span class="badge badge-soft">{{ item.get_audience_display }}</span>
+        <span class="small text-secondary">{{ item.created_at|date:"M d, Y" }}</span>
+      </div>
+      <h2 class="h5 mt-3">{{ item.title }}</h2>
+      <p class="text-secondary">{{ item.body }}</p>
+      <div class="small text-secondary">By {{ item.created_by.get_full_name|default:item.created_by.username }}{% if item.course %} · {{ item.course.code }}{% endif %}</div>
+    </div>
+  </div>
+  {% empty %}<p class="text-secondary">No announcements yet.</p>{% endfor %}
+</div>
+{% endblock %}

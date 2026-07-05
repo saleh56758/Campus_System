@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="page-title">Departments</h1>
+    <p class="page-kicker">Academic units, department codes, heads, and people counts.</p>
+  </div>
+  <a class="btn btn-dark" href="{% url 'department_new' %}">New department</a>
+</div>
+<div class="row g-3">
+  {% for item in departments %}
+  <div class="col-md-6 col-xl-4">
+    <div class="panel">
+      <div class="d-flex justify-content-between">
+        <span class="badge badge-soft">{{ item.code }}</span>
+        <a class="btn btn-sm btn-outline-dark" href="{% url 'department_edit' item.pk %}">Edit</a>
+      </div>
+      <h2 class="h5 mt-3">{{ item.name }}</h2>
+      <p class="text-secondary">Head: {{ item.head.get_full_name|default:item.head.username|default:"Not assigned" }}</p>
+      <div class="small text-secondary">{{ item.course_count }} courses · {{ item.people_count }} people</div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

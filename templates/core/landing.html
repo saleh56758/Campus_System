@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="landing">
+  <div class="landing-band">
+    <div>
+      <p class="text-uppercase text-secondary fw-semibold">Smart Campus Management System</p>
+      <h1 class="hero-title">CampusSphere LMS</h1>
+      <p class="fs-5 text-secondary mt-3">A role-based academic platform for courses, assignments, submissions, attendance, announcements, departments, and performance reports.</p>
+      <a class="btn btn-dark btn-lg mt-3" href="{% url 'login' %}">Open LMS</a>
+    </div>
+    <div class="panel">
+      <div class="d-grid gap-3">
+        <div class="metric"><span>Admin</span><strong>campus-wide control</strong></div>
+        <div class="metric"><span>Teacher</span><strong>teaching workspace</strong></div>
+        <div class="metric"><span>Student</span><strong>learning dashboard</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

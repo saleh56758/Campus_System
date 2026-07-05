@@ -1,0 +1,138 @@
+:root {
+  --ink: #17202a;
+  --muted: #607080;
+  --line: #dde3ea;
+  --panel: #ffffff;
+  --wash: #f4f7fb;
+  --teal: #0f766e;
+  --indigo: #3949ab;
+  --amber: #b7791f;
+  --rose: #be3144;
+}
+
+body {
+  background: var(--wash);
+  color: var(--ink);
+}
+
+.navbar-brand {
+  color: var(--teal);
+}
+
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.page-title {
+  font-size: 1.55rem;
+  font-weight: 750;
+  margin: 0;
+}
+
+.page-kicker {
+  color: var(--muted);
+  margin: .25rem 0 0;
+}
+
+.panel, .metric, .table-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(23, 32, 42, .04);
+}
+
+.panel {
+  padding: 1.1rem;
+}
+
+.metric {
+  padding: 1rem;
+}
+
+.metric span {
+  display: block;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.metric strong {
+  font-size: 1.8rem;
+}
+
+.course-card {
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+}
+
+.badge-soft {
+  background: #e6f3f2;
+  color: var(--teal);
+}
+
+.status-active, .status-published, .status-present {
+  background: #e6f3f2;
+  color: var(--teal);
+}
+
+.status-draft, .status-waitlisted, .status-late {
+  background: #fff6df;
+  color: var(--amber);
+}
+
+.status-closed, .status-dropped, .status-absent {
+  background: #fdecef;
+  color: var(--rose);
+}
+
+.table > :not(caption) > * > * {
+  padding: .85rem;
+}
+
+.form-shell {
+  max-width: 860px;
+}
+
+.landing {
+  min-height: calc(100vh - 120px);
+  display: grid;
+  place-items: center;
+}
+
+.landing-band {
+  width: min(1040px, 100%);
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero-title {
+  font-size: clamp(2.4rem, 5vw, 4.7rem);
+  line-height: 1;
+  font-weight: 800;
+}
+
+.quick-action {
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: .85rem;
+  background: #fff;
+}
+
+@media (max-width: 800px) {
+  .landing-band,
+  .page-head {
+    display: block;
+  }
+  .page-head .btn,
+  .page-head form {
+    margin-top: .75rem;
+  }
+}
